@@ -29,23 +29,23 @@ public class BurgerBaseTests {
 
     @Test
     public void testSetBuns() {
-        Mockito.when(bunMock.getName()).thenReturn("Тестовая булочка");
+        Mockito.when(bunMock.getName()).thenReturn("Test Bun");
         burger.setBuns(bunMock);
-        Assert.assertEquals("Булочка не установлена","Тестовая булочка", burger.bun.getName());
+        Assert.assertEquals("Bun NOT Set","Test Bun", burger.bun.getName());
     }
 
     @Test
     public void testAddIngredient() {
-        Mockito.when(firstIngredientMock.getName()).thenReturn("Тестовый ингредиент");
+        Mockito.when(firstIngredientMock.getName()).thenReturn("Test Ingredient");
         burger.addIngredient(firstIngredientMock);
-        Assert.assertEquals("Добавлен неправильный ингредиент", "Тестовый ингредиент", burger.ingredients.get(0).getName());
+        Assert.assertEquals("Incorrect ingredient added", "Test Ingredient", burger.ingredients.get(0).getName());
     }
 
     @Test
     public void testRemoveIngredient() {
         burger.addIngredient(firstIngredientMock);
         burger.removeIngredient(0);
-        Assert.assertTrue("Ингредиент не удален", burger.ingredients.isEmpty());
+        Assert.assertTrue("Ingredient NOT Removed", burger.ingredients.isEmpty());
     }
 
     @Test
@@ -53,6 +53,6 @@ public class BurgerBaseTests {
         burger.addIngredient(firstIngredientMock);
         burger.addIngredient(secondIngredientMock);
         burger.moveIngredient(0,1);
-        Assert.assertEquals("Первый ингредиент не переместился вниз", firstIngredientMock, burger.ingredients.get(1));
+        Assert.assertEquals("First ingredient NOT moved down", firstIngredientMock, burger.ingredients.get(1));
     }
 }
